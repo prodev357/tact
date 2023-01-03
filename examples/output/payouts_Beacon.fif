@@ -12,14 +12,14 @@ PROGRAM{
   DECLPROC __gen_read_Beacon
   DECLPROC __gen_load_Beacon
   DECLPROC __gen_store_Beacon
-  DECLPROC storeBool
-  DECLPROC send
-  DECLPROC reply
-  DECLPROC __gen_Beacon_init
-  DECLPROC __gen_Beacon_owner
-  83229 DECLMETHOD __gen_get_owner
-  DECLPROC __gen_Beacon_receive_CanPayout
-  DECLPROC __gen_Beacon_receive_bounced
+  DECLPROC $storeBool
+  DECLPROC $send
+  DECLPROC $reply
+  DECLPROC $__gen_Beacon_init
+  DECLPROC $__gen_Beacon_owner
+  83229 DECLMETHOD $__gen_get_owner
+  DECLPROC $__gen_Beacon_receive_CanPayout
+  DECLPROC $__gen_Beacon_receive_bounced
   DECLPROC recv_internal
   107415 DECLMETHOD init_Beacon
   113617 DECLMETHOD supported_interfaces
@@ -112,7 +112,7 @@ PROGRAM{
     ENDC
     c4 POP
   }>
-  storeBool PROC:<{
+  $storeBool PROC:<{
     IFJMP:<{
       -1 PUSHINT
       SWAP
@@ -122,13 +122,13 @@ PROGRAM{
     SWAP
     1 STI
   }>
-  send PROC:<{
+  $send PROC:<{
     NEWC
     1 PUSHINT
     SWAP
     2 STI
     s0 s7 XCHG2
-    storeBool CALLDICT
+    $storeBool CALLDICT
     0 PUSHINT
     SWAP
     3 STI
@@ -148,18 +148,18 @@ PROGRAM{
     OR
     IF:<{
       TRUE
-      storeBool CALLDICT
+      $storeBool CALLDICT
       NEWC
       FALSE
-      storeBool CALLDICT
+      $storeBool CALLDICT
       FALSE
-      storeBool CALLDICT
+      $storeBool CALLDICT
       s4 PUSH
       ISNULL
       NOT
       IF:<{
         TRUE
-        storeBool CALLDICT
+        $storeBool CALLDICT
         s0 s4 XCHG
         __tact_not_null CALLDICT
         s0 s4 XCHG2
@@ -168,14 +168,14 @@ PROGRAM{
         s4 POP
         s0 s3 XCHG
         FALSE
-        storeBool CALLDICT
+        $storeBool CALLDICT
       }>
       s4 PUSH
       ISNULL
       NOT
       IF:<{
         TRUE
-        storeBool CALLDICT
+        $storeBool CALLDICT
         s0 s4 XCHG
         __tact_not_null CALLDICT
         s0 s4 XCHG2
@@ -184,13 +184,13 @@ PROGRAM{
         s4 POP
         s0 s3 XCHG
         FALSE
-        storeBool CALLDICT
+        $storeBool CALLDICT
       }>
       FALSE
-      storeBool CALLDICT
+      $storeBool CALLDICT
       s0 s2 XCHG
       TRUE
-      storeBool CALLDICT
+      $storeBool CALLDICT
       s0 s2 XCHG
       ENDC
       ROT
@@ -200,14 +200,14 @@ PROGRAM{
       s3 POP
       SWAP
       FALSE
-      storeBool CALLDICT
+      $storeBool CALLDICT
     }>
     OVER
     ISNULL
     NOT
     IF:<{
       TRUE
-      storeBool CALLDICT
+      $storeBool CALLDICT
       SWAP
       __tact_not_null CALLDICT
       SWAP
@@ -215,13 +215,13 @@ PROGRAM{
     }>ELSE<{
       NIP
       FALSE
-      storeBool CALLDICT
+      $storeBool CALLDICT
     }>
     ENDC
     SWAP
     SENDRAWMSG
   }>
-  reply PROC:<{
+  $reply PROC:<{
     __tact_context_get INLINECALLDICT
     s2 s3 XCHG
     3 BLKDROP
@@ -232,9 +232,9 @@ PROGRAM{
     ROT
     PUSHNULL
     PUSHNULL
-    send CALLDICT
+    $send CALLDICT
   }>
-  __gen_Beacon_init PROC:<{
+  $__gen_Beacon_init PROC:<{
     FALSE
     s0 s3 XCHG
     NEWC
@@ -243,15 +243,15 @@ PROGRAM{
     __gen_write_Beacon INLINECALLDICT
     ENDC
   }>
-  __gen_Beacon_owner PROC:<{
+  $__gen_Beacon_owner PROC:<{
     DROP
     NIP
   }>
-  __gen_get_owner PROC:<{
+  $__gen_get_owner PROC:<{
     __gen_load_Beacon INLINECALLDICT
-    __gen_Beacon_owner CALLDICT
+    $__gen_Beacon_owner CALLDICT
   }>
-  __gen_Beacon_receive_CanPayout PROC:<{
+  $__gen_Beacon_receive_CanPayout PROC:<{
     __tact_context_get INLINECALLDICT
     2DROP
     4429 PUSHINT
@@ -269,15 +269,15 @@ PROGRAM{
       s2 PUSH
       TRUE
       __gen_writecell_CanPayoutResponse INLINECALLDICT
-      reply CALLDICT
+      $reply CALLDICT
     }>ELSE<{
       s2 PUSH
       FALSE
       __gen_writecell_CanPayoutResponse INLINECALLDICT
-      reply CALLDICT
+      $reply CALLDICT
     }>
   }>
-  __gen_Beacon_receive_bounced PROC:<{
+  $__gen_Beacon_receive_bounced PROC:<{
     2DROP
     FALSE
   }>
@@ -314,7 +314,7 @@ PROGRAM{
       DROP
       __gen_load_Beacon INLINECALLDICT
       3 ROLL
-      __gen_Beacon_receive_bounced CALLDICT
+      $__gen_Beacon_receive_bounced CALLDICT
       __gen_store_Beacon INLINECALLDICT
     }>
     1050587494 PUSHINT
@@ -325,14 +325,14 @@ PROGRAM{
       __gen_read_CanPayout INLINECALLDICT
       NIP
       s1 s3 s0 XCHG3
-      __gen_Beacon_receive_CanPayout CALLDICT
+      $__gen_Beacon_receive_CanPayout CALLDICT
       __gen_store_Beacon INLINECALLDICT
     }>
     DROP
     130 THROW
   }>
   init_Beacon PROC:<{
-    __gen_Beacon_init CALLDICT
+    $__gen_Beacon_init CALLDICT
   }>
   supported_interfaces PROC:<{
     123515602279859691144772641439386770278 PUSHINT
