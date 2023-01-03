@@ -1,6 +1,7 @@
 SETCP0
 (:methods
   recv_internal: 
+    SAMEALTSAVE
     0 PUSHINT
     s1 PUSH
     SBITS
@@ -36,9 +37,11 @@ SETCP0
       2DROP
     }> PUSHCONT
     IFJMP
+    s0 PUSH
     819865922 PUSHINT
     EQUAL
     <{
+      s0 POP
       c4 PUSH
       CTOS
       LDREF
@@ -80,7 +83,7 @@ SETCP0
       s7 s8 XCHG
       s6 s7 XCHG
       1 5 BLKSWAP
-      21 CALLDICT
+      22 CALLDICT
       NEWC
       2 GETGLOBVAR
       s0 s1 XCHG
@@ -94,7 +97,43 @@ SETCP0
       ENDC
       c4 POP
     }> IFJMPREF
-    s0 POP
+    0 EQINT
+    <{
+      s0 POP
+    }> PUSHCONT
+    <{
+      HASHSU
+      60529586900441909508163366315693238357781362892506273907639555627111304786502 PUSHINT
+      EQUAL
+      <{
+        c4 PUSH
+        CTOS
+        LDREF
+        s0 s1 XCHG
+        2 SETGLOBVAR
+        32 LDU
+        256 LDU
+        256 LDU
+        256 LDU
+        4 1 BLKSWAP
+        1 4 BLKDROP2
+        21 CALLDICT
+        NEWC
+        2 GETGLOBVAR
+        s0 s1 XCHG
+        STREF
+        4 1 BLKSWAP
+        s3 s4 XCHG2
+        32 STU
+        256 STU
+        256 STU
+        256 STU
+        ENDC
+        c4 POP
+        RETALT
+      }> PUSHCONT
+      IFJMP
+    }> IFREFELSE
     130 THROW
 
   1: 
@@ -258,6 +297,8 @@ SETCP0
     3 BLKDROP
 
   21: 
+
+  22: 
     5 4 3 PUSH3
     NEWC
     3 1 BLKSWAP
