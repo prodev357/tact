@@ -5,11 +5,14 @@ import mkdirp from "mkdirp";
 
 export function createNodeFileSystem(root: string, readonly: boolean = true): VirtualFileSystem {
     let normalizedRoot = path.normalize(root);
+    if (!normalizedRoot.endsWith('/')) {
+        normalizedRoot += '/';
+    }
     return {
         root: normalizedRoot,
-        exits(filePath: string): boolean {
+        exists(filePath: string): boolean {
             if (!filePath.startsWith(normalizedRoot)) {
-                throw new Error('Path is outside of the root directory');
+                throw new Error(`Path '${filePath}' is outside of the root directory '${normalizedRoot}'`);
             }
             return fs.existsSync(filePath);
         },
@@ -18,7 +21,7 @@ export function createNodeFileSystem(root: string, readonly: boolean = true): Vi
         },
         readFile(filePath) {
             if (!filePath.startsWith(normalizedRoot)) {
-                throw new Error('Path is outside of the root directory');
+                throw new Error(`Path '${filePath}' is outside of the root directory '${normalizedRoot}'`);
             }
             return fs.readFileSync(filePath);
         },
@@ -27,7 +30,7 @@ export function createNodeFileSystem(root: string, readonly: boolean = true): Vi
                 throw new Error('File system is readonly');
             }
             if (!filePath.startsWith(normalizedRoot)) {
-                throw new Error('Path is outside of the root directory');
+                throw new Error(`Path '${filePath}' is outside of the root directory '${normalizedRoot}'`);
             }
 
             mkdirp.sync(path.dirname(filePath));
