@@ -3,7 +3,7 @@ Contract: ContractWithOptionals
 BOC Size: 1758 bytes
 
 # Types
-Total Types: 6
+Total Types: 8
 
 ## StateInit
 TLB: `_ code:^cell data:^cell = StateInit`
@@ -16,6 +16,14 @@ Signature: `Context{bounced:bool,sender:address,value:int257,raw:^slice}`
 ## SendParameters
 TLB: `_ bounce:bool to:address value:int257 mode:int257 body:Maybe ^cell code:Maybe ^cell data:Maybe ^cell = SendParameters`
 Signature: `SendParameters{bounce:bool,to:address,value:int257,mode:int257,body:Maybe ^cell,code:Maybe ^cell,data:Maybe ^cell}`
+
+## Struct2
+TLB: `struct2#b119629a v:int257 = Struct2`
+Signature: `Struct2{v:int257}`
+
+## OptStruct
+TLB: `_ s:Maybe Struct2{v:int257} = OptStruct`
+Signature: `OptStruct{s:Maybe Struct2{v:int257}}`
 
 ## SomeGenericStruct
 TLB: `_ value1:int257 value2:int257 value3:int257 value4:int257 value5:int257 = SomeGenericStruct`
