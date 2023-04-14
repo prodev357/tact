@@ -187,6 +187,93 @@ function dictValueParserSendParameters(): DictionaryValue<SendParameters> {
     }
 }
 
+export type Struct2 = {
+    $$type: 'Struct2';
+    v: bigint;
+}
+
+export function storeStruct2(src: Struct2) {
+    return (builder: Builder) => {
+        let b_0 = builder;
+        b_0.storeUint(2971230874, 32);
+        b_0.storeInt(src.v, 257);
+    };
+}
+
+export function loadStruct2(slice: Slice) {
+    let sc_0 = slice;
+    if (sc_0.loadUint(32) !== 2971230874) { throw Error('Invalid prefix'); }
+    let _v = sc_0.loadIntBig(257);
+    return { $$type: 'Struct2' as const, v: _v };
+}
+
+function loadTupleStruct2(source: TupleReader) {
+    let _v = source.readBigNumber();
+    return { $$type: 'Struct2' as const, v: _v };
+}
+
+function storeTupleStruct2(source: Struct2) {
+    let builder = new TupleBuilder();
+    builder.writeNumber(source.v);
+    return builder.build();
+}
+
+function dictValueParserStruct2(): DictionaryValue<Struct2> {
+    return {
+        serialize: (src, buidler) => {
+            buidler.storeRef(beginCell().store(storeStruct2(src)).endCell());
+        },
+        parse: (src) => {
+            return loadStruct2(src.loadRef().beginParse());
+        }
+    }
+}
+
+export type OptStruct = {
+    $$type: 'OptStruct';
+    s: Struct2 | null;
+}
+
+export function storeOptStruct(src: OptStruct) {
+    return (builder: Builder) => {
+        let b_0 = builder;
+        if (src.s !== null && src.s !== undefined) { b_0.storeBit(true); b_0.store(storeStruct2(src.s)); } else { b_0.storeBit(false); }
+    };
+}
+
+export function loadOptStruct(slice: Slice) {
+    let sc_0 = slice;
+    let _s = sc_0.loadBit() ? loadStruct2(sc_0) : null;
+    return { $$type: 'OptStruct' as const, s: _s };
+}
+
+function loadTupleOptStruct(source: TupleReader) {
+    const _s_p = source.readTupleOpt();
+    const _s = _s_p ? loadTupleStruct2(_s_p) : null;
+    return { $$type: 'OptStruct' as const, s: _s };
+}
+
+function storeTupleOptStruct(source: OptStruct) {
+    let builder = new TupleBuilder();
+    if (source.s !== null && source.s !== undefined) {
+        builder.writeTuple(storeTupleStruct2(source.s));
+    } else {
+        builder.writeTuple(null);
+    }
+    return builder.build();
+}
+
+function dictValueParserOptStruct(): DictionaryValue<OptStruct> {
+    return {
+        serialize: (src, buidler) => {
+            buidler.storeRef(beginCell().store(storeOptStruct(src)).endCell());
+        },
+        parse: (src) => {
+            return loadOptStruct(src.loadRef().beginParse());
+        }
+    }
+}
+
 export type SomeGenericStruct = {
     $$type: 'SomeGenericStruct';
     value1: bigint;
@@ -428,8 +515,8 @@ function initContractWithOptionals_init_args(src: ContractWithOptionals_init_arg
 }
 
 async function ContractWithOptionals_init(a: bigint | null, b: boolean | null, c: Cell | null, d: Address | null, e: SomeGenericStruct | null, f: StructWithOptionals | null) {
-    const __code = Cell.fromBase64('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');
-    const __system = Cell.fromBase64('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');
+    const __code = Cell.fromBase64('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');
+    const __system = Cell.fromBase64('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');
     let builder = beginCell();
     builder.storeRef(__system);
     builder.storeUint(0, 1);
