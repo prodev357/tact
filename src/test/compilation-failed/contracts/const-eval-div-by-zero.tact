@@ -1,14 +1,5 @@
-contract ConstEvalDivByZero {
-    init() {
-        
-    }
-
-    receive() {
-        
-    }
-
+contract ConstEvalNegativeTest {
     get fun something(): Int {
-        let x: Int = 2 / 0;
-        return x;
+        return 2 / 0;
     }
 }
