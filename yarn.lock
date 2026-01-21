@@ -1878,10 +1878,17 @@ allure-jest@^3.2.1:
   dependencies:
     allure-js-commons "3.4.1"
 
-allure-js-commons@3.4.1, allure-js-commons@^3.2.1:
+allure-js-commons@3.4.1:
   version "3.4.1"
   resolved "https://registry.npmjs.org/allure-js-commons/-/allure-js-commons-3.4.1.tgz#2aaed0424c5385154a1aad1fefe779307856138f"
   integrity sha512-Lzs91+8fTPUucnLwQULuuLyEJWQCBCxsZl5tX6lMPFZcAVXgwu/Dti0XfzhH9R1Hw8e43k20XAlmyh/ZDqqpYA==
+  dependencies:
+    md5 "^2.3.0"
+
+allure-js-commons@^3.2.1:
+  version "3.4.5"
+  resolved "https://registry.npmjs.org/allure-js-commons/-/allure-js-commons-3.4.5.tgz#d230f7cfcd8f9cb02583d6334edef294c0ee6c6d"
+  integrity sha512-mzAppLFva9PJqWvdI/aXn8jqr+5Am67JITdthMfEk8En6AhsrvRWZAjHZ1yUMDGEbxmivCni3lppvitJGStxFQ==
   dependencies:
     md5 "^2.3.0"
 
